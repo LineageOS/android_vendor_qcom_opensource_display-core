@@ -21,6 +21,7 @@ class SDMDisplayResolutionExtn {
   ~SDMDisplayResolutionExtn() {};
   DisplayError GetExtendedDisplayResolutions(uint32_t panel_width, uint32_t panel_height,
                                std::vector<std::pair<uint32_t, uint32_t>> *extended_disp_res);
+  float aspect_ratio_threshold_ = 1.0f;
 };
 
 }  // namespace sdm
