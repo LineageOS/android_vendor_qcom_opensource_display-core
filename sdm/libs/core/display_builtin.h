@@ -293,6 +293,7 @@ class DisplayBuiltIn : public DisplayBase,
   void HandleVmReclaimEvent() override;
   void GetDRMDisplayToken(uint32_t core_id, sde_drm::DRMDisplayToken *token) override;
   bool IsPrimaryDisplay() override;
+  void UpdateFrameBufferForCWB() override;
   DisplayError GetPanelBrightnessBasePath(std::string *base_path) override;
 
   // Implement the DppsPropIntf
@@ -364,6 +365,8 @@ class DisplayBuiltIn : public DisplayBase,
   DisplayError SetDemuraTnBatchId(void *data);
   DisplayError SetDemuraTnAodHandlerCtrl(void *data);
   DisplayError SetDemuraTnAgingSurfTransfer(void *data);
+  void AppendCWBLayerWithFBT(LayerStack *layer_stack);
+  void UpdateCWBLayer(LayerBuffer &layer_buffer);
   int StartVmFileServiceAndExportFiles();
   int CreateServiceManager();
   int HandleTvmServiceEvent(const TvmServiceCbEvent &event);
@@ -457,6 +460,10 @@ class DisplayBuiltIn : public DisplayBase,
   bool demura_calib_files_reloaded_ = false;
   VmFileXferClientFactIntfExtn *factory_extn_ = nullptr;
   std::shared_ptr<FeatureLicenseIntf> feat_license_intf_ = nullptr;
+  bool disable_fbt_for_cwb_fallback_ = false;
+  LayerBuffer prev_framebuffer_ = {};
+  LayerBuffer curr_framebuffer_ = {};
+  bool is_wb_ubwc_supported_ = true;
 };
 
 }  // namespace sdm
