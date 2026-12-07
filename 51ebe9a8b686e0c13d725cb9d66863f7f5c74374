@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358896bb_2ca45c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-07T05:21:55Z",
+      "side": 1,
+      "message": "from DISPLAY.LA.6.11.r2-01100-kaanapali.0",
+      "revId": "51ebe9a8b686e0c13d725cb9d66863f7f5c74374",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
